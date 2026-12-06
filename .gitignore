@@ -1,3 +1,4 @@
 *.png
+!dist/**/*.png
+!plugins/**/*.png
 admin/backup_soal/
-

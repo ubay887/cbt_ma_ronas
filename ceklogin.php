@@ -20,7 +20,8 @@ if ($username <> "" and $password <> "") {
 			//$ceklogin=mysqli_num_rows(mysqli_query($koneksi, "select * from login where id_siswa='$siswa[id_siswa]'"));
 			$storedPassword = (string) $siswaPassword;
 			$hashInfo = password_get_info($storedPassword);
-			$isHashedPassword = $hashInfo['algo'] !== 0;
+			// PHP >= 7.4 returns null (older: 0) as algo for non-hashed strings
+			$isHashedPassword = !empty($hashInfo['algo']);
 			$passwordValid = $isHashedPassword
 				? password_verify($password, $storedPassword)
 				: hash_equals($storedPassword, $password);
@@ -28,15 +29,8 @@ if ($username <> "" and $password <> "") {
 			if (!$passwordValid) {
 				echo "nopass";
 			} else {
-				if (!$isHashedPassword || password_needs_rehash($storedPassword, PASSWORD_DEFAULT)) {
-					$newPassword = password_hash($password, PASSWORD_DEFAULT);
-					$update = mysqli_prepare($koneksi, "UPDATE siswa SET password = ? WHERE id_siswa = ?");
-					if ($update) {
-						mysqli_stmt_bind_param($update, 'si', $newPassword, $siswaId);
-						mysqli_stmt_execute($update);
-						mysqli_stmt_close($update);
-					}
-				}
+				// Password tidak di-upgrade ke hash otomatis: kartu peserta
+				// (panel/mod_kartu) masih mencetak password asli siswa.
 				//if($ceklogin==0){
 				session_regenerate_id(true);
 				$_SESSION['id_siswa'] = $siswaId;
