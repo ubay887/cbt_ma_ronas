@@ -115,10 +115,10 @@ textarea:focus:-moz-placeholder { color:transparent; }
 textarea:focus::-moz-placeholder { color:transparent; }
 textarea:focus:-ms-input-placeholder { color:transparent; }
 
-input::-webkit-input-placeholder {color: #cccccc;}
-input:-moz-placeholder {color: #cccccc;}
-input::-moz-placeholder {color: #cccccc;}
-input:-ms-input-placeholder {color: #cccccc;}
+input::-webkit-input-placeholder {color: rgba(255,255,255,0.7);}
+input:-moz-placeholder {color: rgba(255,255,255,0.7);}
+input::-moz-placeholder {color: rgba(255,255,255,0.7);}
+input:-ms-input-placeholder {color: rgba(255,255,255,0.7);}
 
 textarea::-webkit-input-placeholder {color: #cccccc;}
 textarea:-moz-placeholder {color: #cccccc;}
@@ -193,7 +193,7 @@ iframe {
 .wrap-login100 {
   width: 520px;
   min-height: 100vh;
-  background: #6fa5f7;
+  background: #1f5fc4;
   border-radius: 2px;
   position: relative;
 }
@@ -277,7 +277,7 @@ iframe {
   background: transparent;
   font-family: Poppins-Regular;
   font-size: 22px;
-  color: #555555;
+  color: #ffffff;
   line-height: 1.2;
   padding: 0 2px;
 }
@@ -510,4 +510,9 @@ iframe {
     padding-left: 30px;
     padding-right: 30px;
   }
+}
+
+/* Subjudul pada kartu login (kontras di atas biru tua) */
+.wrap-login100 small {
+  color: #ffffff;
 }
