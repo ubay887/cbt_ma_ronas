@@ -89,7 +89,7 @@ $namasekolah = $setting['sekolah'];
 			</div>
 			<div class="login100-more" style="background-image: url('../<?= $setting['bc'] ?>');"></div>
 
-			<div class="wrap-login100 p-l-50 p-r-50 p-t-72 p-b-50" style="background-image: url('../dist/img/b.jpg');">
+			<div class="wrap-login100 p-l-50 p-r-50 p-t-72 p-b-50">
 				<form id="form-login" class="validate-form">
 					<span class="animated flipInX login100-form-title">
 						<?php echo	$namaaplikasi; ?>
